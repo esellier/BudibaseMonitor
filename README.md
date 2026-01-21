@@ -36,15 +36,15 @@ Designed to work without modifying Budibase docker-compose files, and fully comp
 🧱 Architecture
 
 Docker Engine
- ├─ Budibase containers (apps, worker, proxy, couchdb, redis, minio…)
- ├─ Docker events stream
- └─ Docker logs stream
-        ↓
-watch-budibase-logs.mjs
-        ↓
-Rules engine
-        ↓
-Slack / Email notifications
+ ├─ Budibase containers (apps, worker, proxy, couchdb, redis, minio…)\ 
+ ├─ Docker events stream\
+ └─ Docker logs stream\
+        ↓\
+watch-budibase-logs.mjs\
+        ↓\
+Rules engine\
+        ↓\
+Slack / Email notifications\
 
 
 ⸻
