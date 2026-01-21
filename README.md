@@ -8,35 +8,36 @@ Designed to work without modifying Budibase docker-compose files, and fully comp
 ⸻
 
 ✨ Features
-	•	📦 Automatic discovery of Budibase containers
-	•	Based on com.docker.compose.project
-	•	No hard-coded container names
-	•	📜 Real Docker log monitoring
-	•	Correct handling of Docker multiplexed log streams
-	•	Works exactly like docker logs
-	•	🚨 Alerting
-	•	Log-based rules (ERROR, DB, HTTP 5XX, …)
-	•	Restart loop detection (via docker events)
-	•	Docker daemon unreachable detection
-	•	🔕 Anti-spam protection
-	•	Thresholds
-	•	Time windows
-	•	Cooldowns
-	•	💓 Heartbeat
-	•	Periodic status log: activity, logs seen, alerts sent
-	•	🔁 Resilient
-	•	PM2 optional
-	•	Auto-restart friendly
-	•	🧪 Safe testing
-	•	Dedicated ephemeral Docker test container
-	•	No impact on Budibase
+* 📦 Automatic discovery of Budibase containers
+* Based on com.docker.compose.project
+* No hard-coded container names
+* 📜 Real Docker log monitoring
+* Correct handling of Docker multiplexed log streams
+* Works exactly like docker logs
+* 🚨 Alerting
+* Log-based rules (ERROR, DB, HTTP 5XX, …)
+* Restart loop detection (via docker events)
+* Docker daemon unreachable detection
+* 🔕 Anti-spam protection
+* Thresholds
+* Time windows
+* Cooldowns
+* 💓 Heartbeat
+* Periodic status log: activity, logs seen, alerts sent
+* 🔁 Resilient
+* PM2 optional
+* Auto-restart friendly
+* 🧪 Safe testing
+* Dedicated ephemeral Docker test container
+* No impact on Budibase
 
 ⸻
 
 🧱 Architecture
 
 Docker Engine
- ├─ Budibase containers (apps, worker, proxy, couchdb, redis, minio…)\ 
+
+ ├─ Budibase containers (apps, worker, proxy, couchdb, redis, minio…)\
  ├─ Docker events stream\
  └─ Docker logs stream\
         ↓\
@@ -50,24 +51,24 @@ Slack / Email notifications\
 ⸻
 
 ⚙️ Requirements
-	•	Linux host
-	•	Docker
-	•	Node.js ≥ 18
-	•	Optional: PM2
-	•	User running the watcher must be:
-	•	root, or
-	•	a member of the docker group
+* Linux host
+* Docker
+* Node.js ≥ 18
+* Optional: PM2
+* User running the watcher must be:
+  +	root, or
+  + a member of the docker group
 
 ⸻
 
 📁 Project structure
 
-.
+```.
 ├─ watch-budibase-logs.mjs
 ├─ ecosystem.config.cjs        # optional (PM2)
 ├─ .env.example
 └─ README.md
-
+```
 
 ⸻
 
@@ -98,6 +99,7 @@ npm install
 
 Create a .env file:
 
+```
 # Budibase Docker Compose project name
 COMPOSE_PROJECT=budi
 
@@ -127,7 +129,7 @@ DOCKER_DOWN_COOLDOWN_MS=300000
 
 # Logging
 LOG_LEVEL=info
-
+```
 
 ⸻
 
@@ -170,10 +172,10 @@ Alerts trigger when:
 🔄 Restart loop detection
 
 Based on Docker events:
-	•	start
-	•	restart
-	•	die
-	•	oom
+* start
+* restart
+* die
+* oom
 
 If a container restarts too frequently, an alert is sent.
 
@@ -183,12 +185,13 @@ If a container restarts too frequently, an alert is sent.
 
 To test alerts without impacting Budibase, run:
 
-docker run --rm \
+```docker run --rm \
   --name budi-log-test \
   --label com.docker.compose.project=budi \
   --label com.docker.compose.service=test-logger \
   busybox \
   sh -c 'while true; do echo "ERROR: synthetic test from watcher"; sleep 2; done'
+```
 
 Expected:
 	•	The watcher detects the container
@@ -212,23 +215,23 @@ alerts=1
 idle=1s
 
 This confirms:
-	•	the watcher is alive
-	•	Docker is reachable
-	•	logs and events are flowing
+* the watcher is alive
+* Docker is reachable
+* logs and events are flowing
 
 ⸻
 
 🧠 Design goals
-	•	No modification of Budibase docker-compose
-	•	No external dependencies (ELK, Loki, Prometheus…)
-	•	Full control of alerting logic
-	•	Easy to audit and extend
+* No modification of Budibase docker-compose
+* No external dependencies (ELK, Loki, Prometheus…)
+* Full control of alerting logic
+* Easy to audit and extend
 
 ⸻
 
 📜 License
 
-MIT (or your preferred license)
+MIT
 
 ⸻
 
@@ -240,10 +243,10 @@ The codebase is intentionally simple and self-contained.
 ⸻
 
 🧩 Future ideas
-	•	Rule configuration via JSON or .env
-	•	Alert escalation policies
-	•	Periodic summary notifications
-	•	Metrics export (Prometheus)
+* Rule configuration via JSON or .env
+* Alert escalation policies
+* Periodic summary notifications
+* Metrics export (Prometheus)
 
 ⸻
 
